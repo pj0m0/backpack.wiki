@@ -27,6 +27,9 @@ cp /usr/lib/systemd/system/sshd.socket /etc/systemd/system/sshd.socket
 chmod 664 /etc/systemd/system/sshd.socket
 nano /etc/systemd/system/sshd.socket
 ```
+```console
+systemctl enable sshd.socket
+```
 
 ### remove duplicate lines from text file using pv, parallel, and perl
 ```console
