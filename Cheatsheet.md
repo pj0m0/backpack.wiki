@@ -88,3 +88,88 @@ emerge --oneshot stable-sources
 eselect kernel set 1
 cp ~/kernel.config /usr/src/linux/.config
 ```
+
+### nvme mount drives for chroot
+```console
+mkswap /dev/nvme1n1p3
+swapon /dev/nvme1n1p3
+mkdir -p /mnt/1g4
+mount /dev/nvme1n1p4 /mnt/1g4
+mkdir -p /mnt/1g4/boot
+mount /dev/nvme1n1p2 /mnt/1g4/boot
+cd /mnt/1g4
+```
+```console
+mkdir -p /mnt/1g4
+mount /dev/sda3 /mnt/1g4
+mkdir -p /mnt/1g4/boot
+mount /dev/sda1 /mnt/1g4/boot
+mkswap /dev/sda2
+swapon /dev/sda2
+cd /mnt/1g4
+```
+
+### rebuild all packages
+```console
+esync
+emerge --keep-going -uDNv world
+rm -rf /var/cache/packages/*
+rm -rf /var/tmp/portage/*
+clear
+sync; echo 3 > /proc/sys/vm/drop_caches
+emerge --keep-going -ueDNv world
+```
+
+### chroot
+```console
+cd /mnt/1g4
+sudo cp -L /etc/resolv.conf /mnt/1g4/etc/
+sudo mount -t proc proc /mnt/1g4/proc
+sudo mount --rbind /sys /mnt/1g4/sys
+sudo mount --make-rslave /mnt/1g4/sys
+sudo mount --rbind /dev /mnt/1g4/dev
+sudo mount --make-rslave /mnt/1g4/dev
+sudo mount -t tmpfs -o nosuid,nodev,noexec shm /dev/shm
+sudo chmod 1777 /dev/shm
+sudo chroot /mnt/1g4 /usr/bin/bash
+source /etc/profile
+export PS1="(chroot) $PS1"
+
+mkdir -p /mnt/1g4_musl
+cd /mnt/1g4_musl
+sudo cp -L /etc/resolv.conf /mnt/1g4_musl/etc/
+sudo mount -t proc proc /mnt/1g4_musl/proc
+sudo mount --rbind /sys /mnt/1g4_musl/sys
+sudo mount --make-rslave /mnt/1g4_musl/sys
+sudo mount --rbind /dev /mnt/1g4_musl/dev
+sudo mount --make-rslave /mnt/1g4_musl/dev
+sudo mount -t tmpfs -o nosuid,nodev,noexec shm /dev/shm
+sudo chmod 1777 /dev/shm
+sudo chroot /mnt/1g4_musl /usr/bin/bash
+source /etc/profile
+export PS1="(chroot) $PS1"
+```
+
+### bootstrap gnu
+```console
+cd ~
+git clone https://github.com/coreutils/gnulib.git
+git clone https://git.savannah.gnu.org/git/diffutils.git
+cd diffutils
+rm -rf gnulib
+ln -s ../gnulib gnulib
+
+git clone https://github.com/coreutils/gnulib.git
+git clone https://github.com/coreutils/coreutils.git
+(cd ~/gnulib && git remote update )
+( cd ~/coreutils && git remote update )
+( cd ~/coreutils && rm -rf gnulib )
+( cd ~/coreutils && ln -s ../gnulib gnulib )
+mkdir -p newdir && tar -hcf - coreutils | tar -xf - -C newdir
+( cd ~/coreutils && find . -name *~ -delete )
+( cd ~/coreutils && rm -rf .git )
+mkdir -p ~/newdir && tar -hcf - ~/coreutils | tar -xf - -C ~/newdir
+
+
+rm -rf gnulib .git autom4te.cache
+```
