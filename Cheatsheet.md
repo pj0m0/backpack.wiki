@@ -89,7 +89,7 @@ eselect kernel set 1
 cp ~/kernel.config /usr/src/linux/.config
 ```
 
-### nvme mount drives for chroot
+### mount drives for chroot examples
 ```console
 mkswap /dev/nvme1n1p3
 swapon /dev/nvme1n1p3
@@ -120,7 +120,7 @@ sync; echo 3 > /proc/sys/vm/drop_caches
 emerge --keep-going -ueDNv world
 ```
 
-### chroot
+### chroot examples
 ```console
 cd /mnt/1g4
 sudo cp -L /etc/resolv.conf /mnt/1g4/etc/
@@ -134,7 +134,8 @@ sudo chmod 1777 /dev/shm
 sudo chroot /mnt/1g4 /usr/bin/bash
 source /etc/profile
 export PS1="(chroot) $PS1"
-
+```
+```console
 mkdir -p /mnt/1g4_musl
 cd /mnt/1g4_musl
 sudo cp -L /etc/resolv.conf /mnt/1g4_musl/etc/
