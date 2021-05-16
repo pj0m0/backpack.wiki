@@ -43,5 +43,7 @@ mdadm --assemble /dev/md0 /dev/sda1 /dev/sdb1 /dev/sdc1 /dev/sde1 /dev/sdf1
 ### check raid status
 ```console
 cat /proc/mdstat
+```
+```console
 mdadm --detail /dev/md0
 ```
