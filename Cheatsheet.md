@@ -10,14 +10,6 @@ echo -e "clock=local" > /etc/conf.d/hwclock
 echo -e "hostname=\"myhostname\"" > /etc/conf.d/hostname
 ```
 
-### starting dropbear on a chromebook
-```console
-shell
-sudo enter-chroot -t core
-sudo iptables -P INPUT ACCEPT
-sudo dropbear -E -F
-```
-
 ### systemd sshd.socket on custom port
 ```console
 systemctl disable sshd.socket
@@ -123,30 +115,30 @@ emerge --keep-going -ueDNv world
 ### chroot examples
 ```console
 cd /mnt/1g4
-sudo cp -L /etc/resolv.conf /mnt/1g4/etc/
-sudo mount -t proc proc /mnt/1g4/proc
-sudo mount --rbind /sys /mnt/1g4/sys
-sudo mount --make-rslave /mnt/1g4/sys
-sudo mount --rbind /dev /mnt/1g4/dev
-sudo mount --make-rslave /mnt/1g4/dev
-sudo mount -t tmpfs -o nosuid,nodev,noexec shm /dev/shm
-sudo chmod 1777 /dev/shm
-sudo chroot /mnt/1g4 /usr/bin/bash
+cp -L /etc/resolv.conf /mnt/1g4/etc/
+mount -t proc proc /mnt/1g4/proc
+mount --rbind /sys /mnt/1g4/sys
+mount --make-rslave /mnt/1g4/sys
+mount --rbind /dev /mnt/1g4/dev
+mount --make-rslave /mnt/1g4/dev
+mount -t tmpfs -o nosuid,nodev,noexec shm /dev/shm
+chmod 1777 /dev/shm
+chroot /mnt/1g4 /usr/bin/bash
 source /etc/profile
 export PS1="(chroot) $PS1"
 ```
 ```console
 mkdir -p /mnt/1g4_musl
 cd /mnt/1g4_musl
-sudo cp -L /etc/resolv.conf /mnt/1g4_musl/etc/
-sudo mount -t proc proc /mnt/1g4_musl/proc
-sudo mount --rbind /sys /mnt/1g4_musl/sys
-sudo mount --make-rslave /mnt/1g4_musl/sys
-sudo mount --rbind /dev /mnt/1g4_musl/dev
-sudo mount --make-rslave /mnt/1g4_musl/dev
-sudo mount -t tmpfs -o nosuid,nodev,noexec shm /dev/shm
-sudo chmod 1777 /dev/shm
-sudo chroot /mnt/1g4_musl /usr/bin/bash
+cp -L /etc/resolv.conf /mnt/1g4_musl/etc/
+mount -t proc proc /mnt/1g4_musl/proc
+mount --rbind /sys /mnt/1g4_musl/sys
+mount --make-rslave /mnt/1g4_musl/sys
+mount --rbind /dev /mnt/1g4_musl/dev
+mount --make-rslave /mnt/1g4_musl/dev
+mount -t tmpfs -o nosuid,nodev,noexec shm /dev/shm
+chmod 1777 /dev/shm
+chroot /mnt/1g4_musl /usr/bin/bash
 source /etc/profile
 export PS1="(chroot) $PS1"
 ```
