@@ -208,10 +208,10 @@ git push --mirror https://github.com/1g4-linux/binutils-gdb.git
 
 ### setup git config locally
 ```console
-git config --global user.name "pjo"
-git config --global user.email "p@1g4.org"
+git config --global user.name "bob"
+git config --global user.email "bob@bob.bob"
 git config --global transfer.fsckobjects true
 git config --global fetch.fsckobjects true
 git config --global commit.gpgsign true
-git config --global user.signingkey p@1g4.org
+git config --global user.signingkey bob@bob.bob
 ```
