@@ -166,3 +166,52 @@ mkdir -p ~/newdir && tar -hcf - ~/coreutils | tar -xf - -C ~/newdir
 
 rm -rf gnulib .git autom4te.cache
 ```
+
+### Fresh kernel compile/install
+```console
+mount /boot
+rm /boot/*
+rm -rf /lib/modules/*
+make clean && make prepare && make -j8 && make install
+
+make clean && make prepare && make -j8 && make modules_install && make install
+
+mkdir -p /boot/grub/ && grub-mkconfig -o /boot/grub/grub.cfg
+
+grub-install /dev/sda
+
+grub-install --target=x86_64-efi --efi-directory=/boot --removable
+
+sed -i 's/5.2.11/5.2.13/g' /boot/grub/grub.cfg
+
+emerge nvidia-drivers
+```
+
+### force setup git repo
+```console
+git init
+git add .
+git remote add origin https://gitlab.com/pjo/backpack.git
+git commit -m init
+git push -u origin master -f
+```
+
+### clone binutils-gdb
+```console
+mkdir -p ~/tmp
+rm -rf ~/tmp/binutils-gdb.git
+cd ~/tmp
+git clone --mirror git://sourceware.org/git/binutils-gdb.git
+cd binutils-gdb.git
+git push --mirror https://github.com/1g4-linux/binutils-gdb.git
+```
+
+### setup git config locally
+```console
+git config --global user.name "pjo"
+git config --global user.email "p@1g4.org"
+git config --global transfer.fsckobjects true
+git config --global fetch.fsckobjects true
+git config --global commit.gpgsign true
+git config --global user.signingkey p@1g4.org
+```
