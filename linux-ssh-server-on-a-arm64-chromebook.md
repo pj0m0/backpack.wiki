@@ -1,7 +1,7 @@
 This is incomplete. Initial steps are missing.
 
 ### on the chromebook
-ctrl+alt+T to open "crosh" and
+ctrl+alt+T to open "crosh" 
 ```console
 shell
 sudo enter-chroot -t core
