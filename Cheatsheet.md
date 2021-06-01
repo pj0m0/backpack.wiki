@@ -147,21 +147,15 @@ export PS1="(chroot) $PS1"
 ```console
 cd ~
 git clone https://github.com/coreutils/gnulib.git
-git clone https://git.savannah.gnu.org/git/diffutils.git
-cd diffutils
-rm -rf gnulib
-ln -s ../gnulib gnulib
-
-git clone https://github.com/coreutils/gnulib.git
 git clone https://github.com/coreutils/coreutils.git
 (cd ~/gnulib && git remote update )
 ( cd ~/coreutils && git remote update )
 ( cd ~/coreutils && rm -rf gnulib )
 ( cd ~/coreutils && ln -s ../gnulib gnulib )
+( cd ~/coreutils && ./bootstrap )
 mkdir -p newdir && tar -hcf - coreutils | tar -xf - -C newdir
-( cd ~/coreutils && find . -name *~ -delete )
-( cd ~/coreutils && rm -rf .git )
-mkdir -p ~/newdir && tar -hcf - ~/coreutils | tar -xf - -C ~/newdir
+( cd ~/newdir/coreutils && find . -name *~ -delete )
+( cd ~/newdir/coreutils && rm -rf .git )
 
 
 rm -rf gnulib .git autom4te.cache
