@@ -155,10 +155,8 @@ git clone https://github.com/coreutils/coreutils.git
 ( cd ~/coreutils && ./bootstrap )
 mkdir -p newdir && tar -hcf - coreutils | tar -xf - -C newdir
 ( cd ~/newdir/coreutils && find . -name *~ -delete )
-( cd ~/newdir/coreutils && rm -rf .git )
-
-
-rm -rf gnulib .git autom4te.cache
+( cd ~/newdir/coreutils && rm -rf .git gnulib autom4te.cache )
+( cd ~/newdir/coreutils && find . -name *.git -delete )
 ```
 
 ### Fresh kernel compile/install
