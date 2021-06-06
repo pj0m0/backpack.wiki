@@ -153,7 +153,7 @@ git clone https://github.com/coreutils/coreutils.git
 ( cd ~/coreutils && rm -rf gnulib )
 ( cd ~/coreutils && ln -s ../gnulib gnulib )
 ( cd ~/coreutils && ./bootstrap )
-mkdir -p newdir && tar -hcf - coreutils | tar -xf - -C newdir
+mkdir -p ~/newdir && tar -hcf - ~/coreutils | tar -xf - -C ~/newdir
 ( cd ~/newdir/coreutils && find . -name *~ -delete )
 ( cd ~/newdir/coreutils && rm -rf .git gnulib autom4te.cache )
 ( cd ~/newdir/coreutils && find . -name *.git -delete )
