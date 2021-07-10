@@ -207,3 +207,9 @@ git config --global fetch.fsckobjects true
 git config --global commit.gpgsign true
 git config --global user.signingkey bob@bob.bob
 ```
+
+### recursively move video files to central location
+```console
+mkdir -p /mnt/md/video_scratchspace && find . -type f -name '*.mp4' -exec mv -i {} /mnt/md/video_scratchspace \; && find . -type f -name '*.mkv' -exec mv -i {} /mnt/md/video_scratchspace \; && find . -type f -name '*.avi' -exec mv -i {} /mnt/md/video_scratchspace \;
+
+```
